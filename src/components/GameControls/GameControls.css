@@ -1,0 +1,120 @@
+/* Game controls: collapsible into circular button, top right */
+.controls-tab {
+  position: fixed;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem 0.6rem;
+  padding-top: 0.25rem;
+  min-height: 2rem;
+  background: #1a1a1a;
+  border-radius: 0 0 0 12px;
+  box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.35);
+  border: 1px solid #333;
+  border-top: none;
+  border-right: none;
+  transition: border-radius 0.2s ease, padding 0.2s ease, min-width 0.2s ease, min-height 0.2s ease;
+}
+
+.controls-tab.controls-tab--collapsed {
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  border-radius: 50%;
+  border: 1px solid #333;
+}
+
+.controls-tab--collapsed .controls-tab__content {
+  display: none;
+}
+
+.controls-tab__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: #333;
+  color: #e0e0e0;
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.controls-tab--collapsed .controls-tab__toggle {
+  background: #1a1a1a;
+}
+
+.controls-tab__toggle:hover {
+  background: #444;
+}
+
+.controls-tab--collapsed .controls-tab__toggle {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-right: 0.5rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #e0e0e0;
+}
+
+.generation,
+.living-cells {
+  font-weight: 500;
+}
+
+.speed-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 0.25rem;
+}
+
+.speed-label {
+  font-size: 0.8rem;
+  color: #b0b0b0;
+  white-space: nowrap;
+}
+
+.speed-slider {
+  width: 72px;
+  height: 6px;
+  accent-color: #5c85af;
+  cursor: pointer;
+}
+
+.controls-tab .menu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.35em 0.7em;
+  height: auto;
+  font-size: 0.85rem;
+  background: #333;
+  border: 1px solid #555;
+  border-radius: 4px;
+  color: #e0e0e0;
+  cursor: pointer;
+}
+
+.controls-tab .menu-item:hover:not(:disabled) {
+  background: #444;
+}
+
+.controls-tab .menu-item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
